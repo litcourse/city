@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>核心构建者：文明之城</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700&display=swap');
+      
+      body {
+        font-family: 'Noto Sans SC', sans-serif;
+        background-color: #020617; /* Slate 950 */
+        color: #f8fafc;
+        overflow: hidden;
+        touch-action: none;
+      }
+
+      .font-serif-sc {
+        font-family: 'Noto Serif SC', serif;
+      }
+
+      /* --- CSS 3D Isometric Engine --- */
+      .scene-container {
+        perspective: 1200px;
+        transform-style: preserve-3d;
+      }
+
+      .iso-plane {
+        transform: rotateX(60deg) rotateZ(-45deg);
+        transform-style: preserve-3d;
+        transition: transform 1s ease-in-out;
+      }
+
+      /* A generic 3D Block */
+      .cube-wrap {
+        transform-style: preserve-3d;
+        transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .cube {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+      }
+
+      .cube-face {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+      }
+
+      .face-top {
+        transform: rotateX(0deg) translateZ(var(--height));
+        background-color: currentColor;
+        filter: brightness(1.2);
+        transition: transform 0.5s ease-out;
+      }
+
+      .face-front {
+        transform: rotateX(-90deg) translateZ(calc(var(--size) / 2));
+        height: var(--height);
+        transform-origin: bottom;
+        background-color: currentColor;
+        filter: brightness(0.8);
+        bottom: 0;
+        transition: height 0.5s ease-out;
+      }
+
+      .face-right {
+        transform: rotateY(90deg) translateZ(calc(var(--size) / 2));
+        width: var(--height); /* Width becomes height in rotation */
+        height: 100%;
+        transform-origin: left;
+        background-color: currentColor;
+        filter: brightness(0.6);
+        transition: width 0.5s ease-out;
+      }
+
+      /* Windows effect on faces */
+      .windows {
+        background-image: 
+          linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px);
+        background-size: 8px 8px;
+        opacity: 0.3;
+      }
+
+      /* Animations */
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+      .animate-float { animation: float 6s ease-in-out infinite; }
+
+      @keyframes slide-up-fade {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-slide-up { animation: slide-up-fade 0.4s ease-out forwards; }
+
+      @keyframes pulse-glow {
+        0%, 100% { box-shadow: 0 0 10px currentColor; }
+        50% { box-shadow: 0 0 30px currentColor; }
+      }
+      
+      .firework {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        animation: firework-explosion 1s ease-out forwards;
+      }
+
+      @keyframes firework-explosion {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(30); opacity: 0; }
+      }
+
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
